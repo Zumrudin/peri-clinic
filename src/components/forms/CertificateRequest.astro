@@ -137,6 +137,16 @@ const { privacyUrl } = Astro.props;
     .row { grid-template-columns: minmax(0, 1fr); }
     fieldset { padding: 20px 16px; }
     legend { font-size: 0.875rem; }
-    button { width: 100%; }
+    .fg > .note { margin: 8px 0 0; }
+    .note, label.fl { font-size: 0.9375rem; }
+    .chk { align-items: center; }
+    .chk input { margin: 0; padding: 0; }
+    .chk label { flex: 1; min-height: 48px; align-content: center; padding-block: 6px; }
+    .ok { padding: 20px 16px; }
+    .ok h2 { font-size: 2rem; line-height: 1.15; }
+    .ok p { line-height: 1.55; }
+    .ok .chk { padding-top: 12px; border-top: 1px solid var(--line-gold); font-size: 1rem; }
+    .ok .note:last-child { margin-bottom: 0; }
+    button.button { width: 100%; min-height: 48px; padding-inline: 12px; white-space: normal; }
   }
 </style>

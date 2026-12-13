@@ -128,6 +128,18 @@ try {
   await page.locator('#cr-submit').click();
   await page.locator('#cr-success-title').waitFor({ state: 'visible' });
   assert.equal(posts.at(-1).payer_is_patient, true);
+  for (const width of [320, 375, 430]) {
+    await page.setViewportSize({ width, height: 700 });
+    const panel = page.locator('#cr-ok-view');
+    assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth));
+    const label = panel.locator('label');
+    assert.ok((await label.boundingBox()).height >= 48);
+    assert.ok((await page.locator('#cr-download').boundingBox()).height >= 48);
+    await label.click();
+    assert.equal(await page.locator('#cr-download').isEnabled(), true);
+    await label.click();
+    assert.equal(await page.locator('#cr-download').isDisabled(), true);
+  }
   failConfig = true;
   await page.reload({ waitUntil: 'networkidle' });
   assert.equal(await page.locator('#cr-submit').isDisabled(), true);
