@@ -28,13 +28,13 @@ export function initCertRequest() {
     payer_name: 'Укажите фамилию, имя и отчество получателя справки.',
     payer_birthdate: 'Укажите дату рождения получателя.',
     payer_adult: 'Получателем справки (плательщиком) может быть только совершеннолетний — 18 лет и старше.',
-    payer_inn: 'Укажите корректный ИНН получателя — 10 или 12 цифр.',
+    payer_inn: 'Укажите корректный ИНН получателя — 12 цифр. Проверьте, все ли цифры совпадают с вашим документом.',
     payer_doc: 'Серия и номер паспорта получателя — ровно 10 цифр (4 серии + 6 номера).',
     payer_doc_issue_date: 'Укажите дату выдачи паспорта получателя.',
     payer_phone: 'Укажите корректный телефон получателя в формате +7XXXXXXXXXX.',
     patient_name: 'Укажите фамилию, имя и отчество пациента.',
     patient_birthdate: 'Укажите дату рождения пациента.',
-    patient_inn: 'Укажите корректный ИНН пациента — 10 или 12 цифр.',
+    patient_inn: 'Укажите корректный ИНН пациента — 12 цифр. Проверьте, все ли цифры совпадают с вашим документом.',
     patient_doc_type: 'Выберите вид документа пациента — паспорт или свидетельство о рождении.',
     patient_doc: 'Проверьте серию и номер документа пациента (паспорт — ровно 10 цифр).',
     patient_doc_date: 'Укажите дату выдачи документа пациента.',
@@ -63,7 +63,12 @@ export function initCertRequest() {
     return age >= 18;
   }
 
-  const innOk = (s) => digits(s).length === 10 || digits(s).length === 12;
+  function innOk(inn) {
+    if (!/^[0-9]{12}$/.test(inn) || inn.startsWith('00')) return false;
+    const checksum = weights => weights.reduce((sum, weight, i) => sum + weight * Number(inn[i]), 0) % 11 % 10;
+    return checksum([7, 2, 4, 10, 3, 5, 9, 4, 6, 8]) === Number(inn[10])
+      && checksum([3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]) === Number(inn[11]);
+  }
 
   // Клиентская валидация: те же коды полей, что и на сервере.
   function validate(body, same) {
@@ -222,6 +227,8 @@ export function initCertRequest() {
     }
     body.payer_doc_type_code = '21'; // получатель справки — всегда паспорт РФ
 
+    body.payer_inn = body.payer_inn.replace(/\s/g, '');
+    if (!same) body.patient_inn = body.patient_inn.replace(/\s/g, '');
     const errs = validate(body, same);
     if (!$('cr-payer_email').validity.valid) {
       $('cr-payer_email').reportValidity();

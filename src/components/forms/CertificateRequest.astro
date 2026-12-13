@@ -25,7 +25,7 @@ const { privacyUrl } = Astro.props;
           </div>
           <div class="row">
             <div class="fg"><label class="fl" for="cr-payer_birthdate">Дата рождения *</label><input id="cr-payer_birthdate" type="date"></div>
-            <div class="fg"><label class="fl" for="cr-payer_inn">ИНН *</label><input id="cr-payer_inn" inputmode="numeric" placeholder="10 или 12 цифр"></div>
+            <div class="fg"><label class="fl" for="cr-payer_inn">ИНН *</label><input id="cr-payer_inn" inputmode="numeric" placeholder="12 цифр"></div>
           </div>
           <div class="row">
             <div class="fg"><label class="fl" for="cr-payer_doc_type_label">Вид документа *</label><input id="cr-payer_doc_type_label" value="Паспорт гражданина РФ" readonly></div>
@@ -46,7 +46,6 @@ const { privacyUrl } = Astro.props;
         <fieldset id="cr-patient-block" hidden>
           <legend>Пациент (кому оказаны услуги)</legend>
           <p class="note">Передавайте данные другого пациента только при наличии законного основания. Ваше согласие не заменяет согласия другого совершеннолетнего пациента. При необходимости клиника проверит полномочия и запросит отдельное согласие; если основания нет, свяжитесь с клиникой до отправки данных.</p>
-          <div class="note" style="margin-bottom:8px">Укажите телефон пациента — по нему мы найдём оплаты в нашей базе.</div>
           <div class="row">
             <div class="fg"><label class="fl" for="cr-patient_last">Фамилия *</label><input id="cr-patient_last"></div>
             <div class="fg"><label class="fl" for="cr-patient_first">Имя *</label><input id="cr-patient_first"></div>
@@ -54,7 +53,7 @@ const { privacyUrl } = Astro.props;
           </div>
           <div class="row">
             <div class="fg"><label class="fl" for="cr-patient_birthdate">Дата рождения *</label><input id="cr-patient_birthdate" type="date"></div>
-            <div class="fg"><label class="fl" for="cr-patient_inn">ИНН *</label><input id="cr-patient_inn" inputmode="numeric" placeholder="10 или 12 цифр"></div>
+            <div class="fg"><label class="fl" for="cr-patient_inn">ИНН *</label><input id="cr-patient_inn" inputmode="numeric" placeholder="12 цифр"></div>
           </div>
           <div class="row">
             <div class="fg"><label class="fl" for="cr-patient_doc_type_code">Вид документа *</label>
@@ -67,7 +66,8 @@ const { privacyUrl } = Astro.props;
             <div class="fg"><label class="fl" for="cr-patient_doc_date">Дата выдачи *</label><input id="cr-patient_doc_date" type="date"></div>
           </div>
           <div class="row">
-            <div class="fg"><label class="fl" for="cr-patient_phone">Телефон пациента *</label><input id="cr-patient_phone" inputmode="tel"></div>
+            <div class="fg"><label class="fl" for="cr-patient_phone">Телефон пациента *</label><input id="cr-patient_phone" type="tel" placeholder="+7 …" aria-describedby="cr-patient_phone_hint">
+              <p class="note" id="cr-patient_phone_hint">Укажите номер, под которым пациент записывался в клинику. Если у пациента и плательщика был общий номер, по нему мы не сможем разделить их записи. В этом случае плательщику достаточно подать одну заявку на себя. Если в неё нужно включить лечение другого человека, уточните в клинике, как подтвердить его визиты.</p></div>
             <div class="fg"><label class="fl" for="cr-relationship">Степень родства *</label><select id="cr-relationship"></select></div>
           </div>
         </fieldset>

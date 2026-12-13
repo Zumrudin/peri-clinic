@@ -47,7 +47,7 @@ async function open() {
   await page.waitForFunction(() => !document.getElementById('cr-submit').disabled);
 }
 async function fill(prefix = 'payer') {
-  const values = { last: 'Тестов', first: 'Тест', middle: 'Тестович', birthdate: '1990-01-01', inn: '123456789012', doc_serie_number: '1234 567890', phone: '8 999 123 45 67' };
+  const values = { last: 'Тестов', first: 'Тест', middle: 'Тестович', birthdate: '1990-01-01', inn: prefix === 'payer' ? '5001 00732259' : '583605353756', doc_serie_number: '1234 567890', phone: prefix === 'payer' ? '8 999 123 45 67' : '8 999 123 45 68' };
   for (const [field, value] of Object.entries(values)) await page.locator(`#cr-${prefix}_${field}`).fill(value);
   await page.locator(`#cr-${prefix}_${prefix === 'payer' ? 'doc_issue_date' : 'doc_date'}`).fill('2010-01-01');
 }
@@ -69,6 +69,16 @@ try {
   await page.locator('#cr-patient_doc_serie_number').fill('II-МЮ №123456');
   assert.match(await page.locator('#cr-patient_doc_label').innerText(), /свидетельства/);
   await page.locator('#cr-relationship').selectOption('child');
+  for (const [field, valid, invalid] of [
+    ['payer_inn', '5001 00732259', '500100732269'],
+    ['patient_inn', '583605353756', '583605353757'],
+  ]) {
+    await page.locator('#cr-' + field).fill(invalid);
+    await page.locator('#cr-submit').click();
+    assert.equal(posts.length, 0);
+    assert.match(await page.locator('#cr-error').innerText(), /ИНН/);
+    await page.locator('#cr-' + field).fill(valid);
+  }
   for (const scenario of ['validation', 'limit', 'network']) {
     mode = scenario;
     await page.locator('#cr-submit').click();
@@ -85,8 +95,10 @@ try {
   });
   await page.locator('#cr-success-title').waitFor({ state: 'visible' });
   assert.equal(posts.length, before + 1);
+  assert.equal(posts.at(-1).payer_inn, '500100732259');
+  assert.equal(posts.at(-1).patient_inn, '583605353756');
   assert.equal(posts.at(-1).payer_phone, '+79991234567');
-  assert.equal(posts.at(-1).patient_phone, '+79991234567');
+  assert.equal(posts.at(-1).patient_phone, '+79991234568');
   assert.equal(posts.at(-1).payer_is_patient, false);
   assert.equal(posts.at(-1).consent, true);
   assert.equal(posts.at(-1).consent_version, config.consent.version);

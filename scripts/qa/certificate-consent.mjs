@@ -37,7 +37,7 @@ await context.route('**/api/public/cert-requests/**', route => {
 const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
 async function open(path='/spravka') { await page.goto(base+path,{waitUntil:'networkidle'}); }
 async function fill() {
-  for (const [key,value] of Object.entries({last:'Тестов',first:'Тест',middle:'Тестович',birthdate:'1990-01-01',inn:'000000000000',doc_serie_number:'0000000000',doc_issue_date:'2010-01-01',phone:'+70000000000'})) await page.locator('#cr-payer_'+key).fill(value);
+  for (const [key,value] of Object.entries({last:'Тестов',first:'Тест',middle:'Тестович',birthdate:'1990-01-01',inn:'500100732259',doc_serie_number:'0000000000',doc_issue_date:'2010-01-01',phone:'+70000000000'})) await page.locator('#cr-payer_'+key).fill(value);
 }
 try {
   await open();assert.equal(await page.locator('#cr-consent').isChecked(),false);
