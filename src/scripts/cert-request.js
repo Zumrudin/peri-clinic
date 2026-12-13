@@ -182,11 +182,17 @@ export function initCertRequest() {
     bindPhone('cr-patient_phone');
     $('cr-form').addEventListener('submit', submit);
     $('cr-retry').addEventListener('click', loadConfig);
+    $('cr-pickup-ack').addEventListener('change', () => {
+      $('cr-download').disabled = !$('cr-pickup-ack').checked;
+    });
     $('cr-download').addEventListener('click', download);
     loadConfig();
   }
 
   async function download() {
+    const acknowledgment = $('cr-pickup-ack');
+    if (!applicationToken || !acknowledgment.checked || acknowledgment.disabled) return;
+    acknowledgment.disabled = true;
     const button = $('cr-download');
     button.disabled = true;
     $('cr-download-error').textContent = '';
@@ -208,7 +214,8 @@ export function initCertRequest() {
     } catch {
       $('cr-download-error').textContent = 'Не удалось скачать заявление. Попробуйте ещё раз — повторно отправлять заявку не нужно.';
     } finally {
-      button.disabled = false;
+      acknowledgment.disabled = false;
+      button.disabled = !acknowledgment.checked;
     }
   }
 
@@ -257,6 +264,8 @@ export function initCertRequest() {
       }
       if (data.ok !== true || typeof data.applicationToken !== 'string' || !/^[a-f0-9]{48}$/.test(data.applicationToken)) throw new Error('response');
       applicationToken = data.applicationToken;
+      $('cr-pickup-ack').checked = false;
+      $('cr-download').disabled = true;
       $('cr-form-view').hidden = true;
       $('cr-ok-view').hidden = false;
       $('cr-form').reset();

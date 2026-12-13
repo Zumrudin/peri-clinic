@@ -91,8 +91,13 @@ const { privacyUrl } = Astro.props;
 
     <div id="cr-ok-view" class="ok" hidden>
       <h2 id="cr-success-title" tabindex="-1">Заявка принята</h2>
-      <p>Скачайте заявление и принесите его в клинику.</p>
-      <p><button id="cr-download" class="button" type="button">Скачать заявление (PDF)</button></p>
+      <p>Скачайте заявление, распечатайте и подпишите его. Когда справка будет готова, мы вас уведомим.</p>
+      <p>После уведомления плательщику нужно лично прийти в клинику с подписанным заявлением. Справку выдаём только плательщику. В электронном виде её не отправляем и третьим лицам не выдаём.</p>
+      <div class="fg chk">
+        <input id="cr-pickup-ack" type="checkbox">
+        <label for="cr-pickup-ack">Я ознакомился(-ась) с порядком получения справки.</label>
+      </div>
+      <p><button id="cr-download" class="button" type="button" disabled>Скачать заявление (PDF)</button></p>
 <p id="cr-download-error" class="err" role="alert"></p>
       <p class="note">Ссылка действует 30 минут.</p>
     </div>

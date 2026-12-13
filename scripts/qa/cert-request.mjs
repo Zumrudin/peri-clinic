@@ -104,6 +104,14 @@ try {
   assert.equal(posts.at(-1).consent_version, config.consent.version);
   assert.equal(posts.at(-1).consent_sha256, config.consent.sha256);
   assert.equal(posts.at(-1).patient_doc_type_code, '03');
+  const acknowledgment = page.getByLabel('Я ознакомился(-ась) с порядком получения справки.');
+  assert.equal(await acknowledgment.isChecked(), false);
+  assert.equal(await page.locator('#cr-download').isDisabled(), true);
+  await acknowledgment.check();
+  assert.equal(await page.locator('#cr-download').isEnabled(), true);
+  await acknowledgment.uncheck();
+  assert.equal(await page.locator('#cr-download').isDisabled(), true);
+  await acknowledgment.check();
   const download = page.waitForEvent('download');
   await page.locator('#cr-download').click();
   assert.equal((await download).suggestedFilename(), 'zayavlenie.pdf');
